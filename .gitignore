@@ -1,0 +1,52 @@
+
+# ==============================
+# Java / Spring Boot / Maven
+# ==============================
+*.class
+*.jar
+*.war
+*.ear
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# IntelliJ IDEA
+# ==============================
+.idea/
+*.iml
+out/
+
+# ==============================
+# Node.js / React / Vite
+# ==============================
+node_modules/
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+.eslintcache
+
+# ==============================
+# Environnement et secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ==============================
+# Système d'exploitation
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Docker / données locales
+# ==============================
+postgres-data/
+.idea/
+.idea/
