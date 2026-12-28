@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/coverage
+
+# Backend
+backend/target
+backend/.idea
+
+# IDE
+.idea
+.vscode
+
+# Système
+.DS_Store
+Thumbs.db

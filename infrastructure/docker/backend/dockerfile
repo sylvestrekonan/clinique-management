@@ -1,0 +1,40 @@
+# Etape 1: Construction du backend
+
+FROM azul-zulu:21 AS build
+
+WORKDIR /app
+
+COPY backend/pom.xml ./
+COPY backend/.mvn/ .mvn/
+COPY backend/mvnw ./
+
+RUN chmod +x mvnw
+
+RUN ./mvnw dependency:go-offline
+
+COPY backend/src/ src/
+
+RUN ./mvnw clean package -DskipTests
+
+
+# Etape 2: EXECUTION DU BACKEND
+
+FROM azul-zulu:21-jre-headless AS runtime
+
+WORKDIR /app
+
+RUN groupadd --system --gid 10001 clinique \
+    && useradd --system --uid 10001 \
+    --gid clinique \
+    --home-dir /app \
+    --shell /usr/sbin/nologin clinique
+
+
+COPY --from=build --chown=clinique:clinique \
+    /app/target/*.jar app.jar
+
+USER clinique:clinique
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
